@@ -1,0 +1,108 @@
+apiVersion: v1
+data:
+  init.sql: "CREATE DATABASE  IF NOT EXISTS `inventrack` /*!40100 DEFAULT CHARACTER
+    SET utf8mb4 COLLATE utf8mb4_unicode_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;\r\nUSE
+    `inventrack`;\r\n-- MySQL dump 10.13  Distrib 8.0.46, for Win64 (x86_64)\r\n--\r\n--
+    Host: localhost    Database: inventrack\r\n-- ------------------------------------------------------\r\n--
+    Server version\t8.0.46\r\n\r\n/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT
+    */;\r\n/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;\r\n/*!40101
+    SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;\r\n/*!50503 SET NAMES
+    utf8 */;\r\n/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;\r\n/*!40103 SET TIME_ZONE='+00:00'
+    */;\r\n/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;\r\n/*!40014
+    SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;\r\n/*!40101
+    SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;\r\n/*!40111
+    SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;\r\n\r\n--\r\n-- Table structure
+    for table `auditoria`\r\n--\r\n\r\nDROP TABLE IF EXISTS `auditoria`;\r\n/*!40101
+    SET @saved_cs_client     = @@character_set_client */;\r\n/*!50503 SET character_set_client
+    = utf8mb4 */;\r\nCREATE TABLE `auditoria` (\r\n  `id` int NOT NULL AUTO_INCREMENT,\r\n
+    \ `usuario_id` int DEFAULT NULL,\r\n  `accion` varchar(100) COLLATE utf8mb4_unicode_ci
+    NOT NULL,\r\n  `tabla_afectada` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT
+    NULL,\r\n  `registro_id` int DEFAULT NULL,\r\n  `detalle` text COLLATE utf8mb4_unicode_ci,\r\n
+    \ `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,\r\n  PRIMARY KEY (`id`),\r\n
+    \ KEY `usuario_id` (`usuario_id`),\r\n  CONSTRAINT `auditoria_ibfk_1` FOREIGN
+    KEY (`usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE SET NULL\r\n) ENGINE=InnoDB
+    AUTO_INCREMENT=68 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;\r\n/*!40101
+    SET character_set_client = @saved_cs_client */;\r\n\r\n--\r\n-- Table structure
+    for table `categorias`\r\n--\r\n\r\nDROP TABLE IF EXISTS `categorias`;\r\n/*!40101
+    SET @saved_cs_client     = @@character_set_client */;\r\n/*!50503 SET character_set_client
+    = utf8mb4 */;\r\nCREATE TABLE `categorias` (\r\n  `id` int NOT NULL AUTO_INCREMENT,\r\n
+    \ `nombre` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,\r\n  `descripcion`
+    varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\r\n  `created_at` timestamp
+    NULL DEFAULT CURRENT_TIMESTAMP,\r\n  PRIMARY KEY (`id`),\r\n  UNIQUE KEY `nombre`
+    (`nombre`)\r\n) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;\r\n/*!40101
+    SET character_set_client = @saved_cs_client */;\r\n\r\n--\r\n-- Table structure
+    for table `historial_precios`\r\n--\r\n\r\nDROP TABLE IF EXISTS `historial_precios`;\r\n/*!40101
+    SET @saved_cs_client     = @@character_set_client */;\r\n/*!50503 SET character_set_client
+    = utf8mb4 */;\r\nCREATE TABLE `historial_precios` (\r\n  `id` int NOT NULL AUTO_INCREMENT,\r\n
+    \ `producto_id` int NOT NULL,\r\n  `usuario_id` int DEFAULT NULL,\r\n  `precio_compra_anterior`
+    decimal(10,2) DEFAULT NULL,\r\n  `precio_compra_nuevo` decimal(10,2) DEFAULT NULL,\r\n
+    \ `precio_venta_anterior` decimal(10,2) DEFAULT NULL,\r\n  `precio_venta_nuevo`
+    decimal(10,2) DEFAULT NULL,\r\n  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,\r\n
+    \ PRIMARY KEY (`id`),\r\n  KEY `producto_id` (`producto_id`),\r\n  KEY `usuario_id`
+    (`usuario_id`),\r\n  CONSTRAINT `historial_precios_ibfk_1` FOREIGN KEY (`producto_id`)
+    REFERENCES `productos` (`id`) ON DELETE CASCADE,\r\n  CONSTRAINT `historial_precios_ibfk_2`
+    FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE SET NULL\r\n)
+    ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;\r\n/*!40101
+    SET character_set_client = @saved_cs_client */;\r\n\r\n--\r\n-- Table structure
+    for table `movimientos`\r\n--\r\n\r\nDROP TABLE IF EXISTS `movimientos`;\r\n/*!40101
+    SET @saved_cs_client     = @@character_set_client */;\r\n/*!50503 SET character_set_client
+    = utf8mb4 */;\r\nCREATE TABLE `movimientos` (\r\n  `id` int NOT NULL AUTO_INCREMENT,\r\n
+    \ `producto_id` int NOT NULL,\r\n  `usuario_id` int NOT NULL,\r\n  `tipo` enum('entrada','salida')
+    COLLATE utf8mb4_unicode_ci NOT NULL,\r\n  `cantidad` int NOT NULL,\r\n  `stock_anterior`
+    int NOT NULL,\r\n  `stock_nuevo` int NOT NULL,\r\n  `motivo` varchar(255) COLLATE
+    utf8mb4_unicode_ci DEFAULT NULL,\r\n  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,\r\n
+    \ PRIMARY KEY (`id`),\r\n  KEY `producto_id` (`producto_id`),\r\n  KEY `usuario_id`
+    (`usuario_id`),\r\n  CONSTRAINT `movimientos_ibfk_1` FOREIGN KEY (`producto_id`)
+    REFERENCES `productos` (`id`) ON DELETE CASCADE,\r\n  CONSTRAINT `movimientos_ibfk_2`
+    FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE RESTRICT\r\n)
+    ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;\r\n/*!40101
+    SET character_set_client = @saved_cs_client */;\r\n\r\n--\r\n-- Table structure
+    for table `productos`\r\n--\r\n\r\nDROP TABLE IF EXISTS `productos`;\r\n/*!40101
+    SET @saved_cs_client     = @@character_set_client */;\r\n/*!50503 SET character_set_client
+    = utf8mb4 */;\r\nCREATE TABLE `productos` (\r\n  `id` int NOT NULL AUTO_INCREMENT,\r\n
+    \ `sku` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,\r\n  `nombre` varchar(150)
+    COLLATE utf8mb4_unicode_ci NOT NULL,\r\n  `descripcion` text COLLATE utf8mb4_unicode_ci,\r\n
+    \ `categoria_id` int DEFAULT NULL,\r\n  `proveedor_id` int DEFAULT NULL,\r\n  `precio_compra`
+    decimal(10,2) NOT NULL DEFAULT '0.00',\r\n  `precio_venta` decimal(10,2) NOT NULL
+    DEFAULT '0.00',\r\n  `stock_actual` int NOT NULL DEFAULT '0',\r\n  `stock_minimo`
+    int NOT NULL DEFAULT '5',\r\n  `ubicacion` varchar(100) COLLATE utf8mb4_unicode_ci
+    DEFAULT NULL,\r\n  `imagen_url` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT
+    NULL,\r\n  `activo` tinyint(1) DEFAULT '1',\r\n  `created_at` timestamp NULL DEFAULT
+    CURRENT_TIMESTAMP,\r\n  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
+    ON UPDATE CURRENT_TIMESTAMP,\r\n  PRIMARY KEY (`id`),\r\n  UNIQUE KEY `sku` (`sku`),\r\n
+    \ KEY `categoria_id` (`categoria_id`),\r\n  KEY `proveedor_id` (`proveedor_id`),\r\n
+    \ CONSTRAINT `productos_ibfk_1` FOREIGN KEY (`categoria_id`) REFERENCES `categorias`
+    (`id`) ON DELETE SET NULL,\r\n  CONSTRAINT `productos_ibfk_2` FOREIGN KEY (`proveedor_id`)
+    REFERENCES `proveedores` (`id`) ON DELETE SET NULL\r\n) ENGINE=InnoDB AUTO_INCREMENT=25
+    DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;\r\n/*!40101 SET character_set_client
+    = @saved_cs_client */;\r\n\r\n--\r\n-- Table structure for table `proveedores`\r\n--\r\n\r\nDROP
+    TABLE IF EXISTS `proveedores`;\r\n/*!40101 SET @saved_cs_client     = @@character_set_client
+    */;\r\n/*!50503 SET character_set_client = utf8mb4 */;\r\nCREATE TABLE `proveedores`
+    (\r\n  `id` int NOT NULL AUTO_INCREMENT,\r\n  `nombre` varchar(150) COLLATE utf8mb4_unicode_ci
+    NOT NULL,\r\n  `contacto` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\r\n
+    \ `telefono` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\r\n  `email`
+    varchar(150) COLLATE utf8mb4_unicode_ci DEFAULT NULL,\r\n  `direccion` varchar(255)
+    COLLATE utf8mb4_unicode_ci DEFAULT NULL,\r\n  `created_at` timestamp NULL DEFAULT
+    CURRENT_TIMESTAMP,\r\n  PRIMARY KEY (`id`)\r\n) ENGINE=InnoDB AUTO_INCREMENT=7
+    DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;\r\n/*!40101 SET character_set_client
+    = @saved_cs_client */;\r\n\r\n--\r\n-- Table structure for table `usuarios`\r\n--\r\n\r\nDROP
+    TABLE IF EXISTS `usuarios`;\r\n/*!40101 SET @saved_cs_client     = @@character_set_client
+    */;\r\n/*!50503 SET character_set_client = utf8mb4 */;\r\nCREATE TABLE `usuarios`
+    (\r\n  `id` int NOT NULL AUTO_INCREMENT,\r\n  `nombre` varchar(100) COLLATE utf8mb4_unicode_ci
+    NOT NULL,\r\n  `email` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,\r\n  `password`
+    varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,\r\n  `rol` enum('admin','almacenero')
+    COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'almacenero',\r\n  `activo` tinyint(1)
+    DEFAULT '1',\r\n  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,\r\n  PRIMARY
+    KEY (`id`),\r\n  UNIQUE KEY `email` (`email`)\r\n) ENGINE=InnoDB AUTO_INCREMENT=5
+    DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;\r\n/*!40101 SET character_set_client
+    = @saved_cs_client */;\r\n/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;\r\n\r\n/*!40101
+    SET SQL_MODE=@OLD_SQL_MODE */;\r\n/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS
+    */;\r\n/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;\r\n/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT
+    */;\r\n/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;\r\n/*!40101
+    SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;\r\n/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES
+    */;\r\n\r\n-- Dump completed on 2026-07-18 18:19:39\r\n"
+kind: ConfigMap
+metadata:
+  creationTimestamp: null
+  name: mysql-init-configmap
+  namespace: inventrack-prod
