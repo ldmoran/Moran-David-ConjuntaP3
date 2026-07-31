@@ -1,4 +1,4 @@
-# inventrack-k8s
+# inventrack-k8s - David Moran
 
 Manifiestos de Kubernetes para el despliegue de **InvenTrack** (backend Node.js/Express, frontend React/Vite servido con Nginx, base de datos MySQL) en el namespace `inventrack-prod`.
 
